@@ -1,7 +1,9 @@
+
 pipeline {
     agent any
 
     tools {
+        jdk 'JDK21'
         maven 'Maven'
     }
 
@@ -15,6 +17,8 @@ pipeline {
 
         stage('Build') {
             steps {
+                bat 'java -version'
+                bat 'mvn -version'
                 bat 'mvn clean compile'
             }
         }
