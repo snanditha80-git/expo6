@@ -1,10 +1,8 @@
-
 pipeline {
     agent any
 
     tools {
-        jdk 'JDK21'
-        maven 'Maven'
+        maven 'maven'
     }
 
     stages {
@@ -17,8 +15,6 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'java -version'
-                bat 'mvn -version'
                 bat 'mvn clean compile'
             }
         }
@@ -46,4 +42,4 @@ pipeline {
             echo 'Pipeline Failed!'
         }
     }
-}
+} is this code correct
